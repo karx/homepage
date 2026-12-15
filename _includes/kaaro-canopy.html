@@ -1,0 +1,22 @@
+{% comment %}
+  kaaroCanopy word tree for poem pages (layout: poem_viz).
+  Pinned, vendored build: no third-party requests. Source and docs:
+  https://github.com/karx/kaaroCanopy (MIT). To upgrade, copy a new dist/ into
+  assets/vendor/kaaro-canopy/<version>/ and bump kc_version below.
+{% endcomment %}
+{% assign kc_version = '0.1.0' %}
+{% capture kc_base %}/assets/vendor/kaaro-canopy/{{ kc_version }}/{% endcapture %}
+<link rel="stylesheet" href="{{ kc_base | append: 'kaaro-canopy.css' | relative_url }}">
+<script src="{{ kc_base | append: 'kaaro-canopy.iife.js' | relative_url }}"></script>
+<script>
+  (function () {
+    var el = document.getElementById('canopy');
+    var poem = document.getElementById('viz-poem');
+    if (!el || !poem || !window.KaaroCanopy) return;
+    window.kaaroCanopy = KaaroCanopy.createCanopy(el, {
+      reader: poem,
+      theme: 'light',
+      label: 'Word tree for {{ page.title | strip_html | strip | escape }}'
+    });
+  })();
+</script>
