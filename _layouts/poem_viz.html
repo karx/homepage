@@ -17,8 +17,6 @@ ispoem: true
 
 <div id="main" role="main" class="poem-viz">
   {% include sidebar.html %}
-  <div id="wordtree_basic"></div>
-  <div id="material_viz"></div>
 
   <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
     {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
@@ -33,12 +31,12 @@ ispoem: true
           {% if page.read_time %}
             <p class="page__meta"><i class="far fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
-          <div id="play-poem" onclick="">
-              
-            🎶
-          </div>
         </header>
       {% endunless %}
+
+      <section class="poem-canopy" aria-label="Word tree">
+        <div id="canopy"></div>
+      </section>
 
       <section class="page__content" itemprop="text">
         {% if page.toc %}
@@ -57,7 +55,6 @@ ispoem: true
         <div id="viz-poem"> 
             {{ content }}
         </div>
-        <div class="hidden" id="raw-poem"> {{ content }} </div>
         {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 
@@ -108,5 +105,5 @@ ispoem: true
     </div>
   {% endif %}
 </div>
-<script src="/assets/js/poem-tree.js"></script>
+{% include kaaro-canopy.html %}
 

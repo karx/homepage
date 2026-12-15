@@ -90,30 +90,21 @@ h1,h2,h3,h4 {
     max-height:400px;
     overflow:auto !important;
 }
+// Poem pages: the kaaroCanopy word tree sits above the poem as a visible,
+// sticky panel. Package styles live in assets/vendor/kaaro-canopy/.
 .poem-viz {
-    #play-poem {
-        display: none;
+    .poem-canopy {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        margin: 0 0 1.5em;
+        padding-top: 4px;
+        background: #fff;
     }
-    #wordtree_basic {
-        position: fixed;
-        right: 0;
-        top:10vh;
-        z-index: -1;
-
-        svg {
-            rect {
-                fill:none;
-            }
-            text {
-                fill: violet;
-            }
-        }
+    .poem-canopy .kc {
+        --kc-stage-h: clamp(140px, 26vh, 260px);
     }
-    #material_viz {
-        position: fixed;
-        right: 0;
-        top: 50vh;
-        z-index: -1;
+    #viz-poem .kc-seg {
+        scroll-margin-top: 50vh;
     }
-
 }
